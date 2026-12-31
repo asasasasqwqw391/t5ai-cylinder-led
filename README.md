@@ -125,6 +125,24 @@ POST：`/api/provision`、`/api/brightness`、`/api/volume`、`/api/display`、`
 - **时间**：优先 SDK 已同步的本地时间；未同步时由专用线程读取 `music.163.com` 的 HTTP `Date:` 头换算 epoch + UTC+8，每 30 分钟校准。
 - **网页**：服务端单文件 HTML，`http_send` 静态缓冲 16384 字节；状态由前端定时拉取 `/api/status` 刷新。
 
+## 涂鸦相关工具与源码地址
+
+| 资源 | 地址 | 说明 |
+| --- | --- | --- |
+| TuyaOpen 框架源码（官方主仓库） | https://github.com/tuya/TuyaOpen | 本项目构建所依赖的 SDK 与板级支持 |
+| TuyaOpen 框架源码（国内镜像） | https://gitee.com/tuya-open/TuyaOpen | 本机的 git remote 指向这里，国内拉取更快 |
+| 构建工具 `tos.py` | TuyaOpen 仓库根目录 `tos.py` | `python tos.py build` 的入口 |
+| 板级配置 | TuyaOpen 仓库 `boards/T5AI/TUYA_T5AI_CORE/` | 引脚、显示、音频等板级注册 |
+| tyutool 源码 | https://github.com/tuya/tyutool ／ https://gitee.com/tuya-open/tyutool | 烧录与授权工具，Apache-2.0 |
+| tyutool 下载 | https://github.com/tuya/tyutool/releases/latest | GUI 安装包与独立 CLI；本机使用 **3.2.10** |
+| tyutool 工具页 / CLI 参考 | https://tuyaopen.ai/zh/tools/tyutool ／ https://www.tuyaopen.ai/zh/docs/tyutool/cli | 下载指引、GUI 说明、完整命令参数 |
+| TuyaOpen 文档站 | https://tuyaopen.ai | 环境搭建、T5-AI 板资料、工具文档 |
+| 环境搭建 / T5-AI 板 | https://tuyaopen.ai/docs/quick-start/enviroment-setup ／ https://tuyaopen.ai/docs/hardware-specific/t5-ai-board/overview-t5-ai-board | 新手从这里起步 |
+| 涂鸦开发者平台 | https://developer.tuya.com | IoT 平台、设备授权 UUID/AuthKey、模块数据手册 |
+| 本项目固件 Release | https://github.com/asasasasqwqw391/t5ai-cylinder-led/releases/tag/v1.0.0 | 可直接下载的 QIO/UA/UG 固件 |
+
+本项目基于 TuyaOpen SDK commit `94f3831`、平台 commit `bd1d9b7` 构建（见 Release 附件 `build-manifest.json`）。烧录步骤见 [FLASHING.md](FLASHING.md)。
+
 ## 依赖与许可
 
 源码基于 TuyaOpen SDK 接口编写，构建需要完整的 TuyaOpen 工程与其工具链、tyutool。第三方服务（网易云音乐接口）仅用于个人设备播放，使用时请遵守对应服务条款。本仓库未附带 TuyaOpen 上游代码与编译产物（`.build/`、`dist/` 已在 `.gitignore` 中排除）。

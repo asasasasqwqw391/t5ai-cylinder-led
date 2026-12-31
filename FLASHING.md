@@ -13,7 +13,7 @@
 | 一台 Windows 电脑 | 下面的命令以 Windows 为例 |
 | 一根 USB 数据线 | 要能传数据的，不是只能充电的线 |
 | T5AI-Core 开发板 | 用 USB 连到电脑 |
-| 烧录工具 `tyutool_cli.exe` | 在 TuyaOpen 工程里：`tools/tyutool/cli/tyutool_cli.exe` |
+| 烧录工具 `tyutool_cli.exe` | 从 [tyutool Releases](https://github.com/tuya/tyutool/releases/latest) 单独下载 CLI 包（本机 3.2.10，放在 `tools/tyutool/cli/`） |
 | 固件 `cylinder_led_QIO_1.0.0.bin` | 见下一节 |
 
 **检查驱动**：插上板子后打开「设备管理器 → 端口 (COM 和 LPT)」，能看到新增的 COM 口就说明 USB 转串口驱动正常；看不到就先装这块板子的串口驱动，再往下做。
@@ -56,7 +56,7 @@ TuyaOpen/apps/custom/cylinder_led/dist/cylinder_led_1.0.0/cylinder_led_QIO_1.0.0
 
 ## 四、执行烧录
 
-打开 Git Bash（CMD / PowerShell 也行），先进入放有 `tools` 目录的 TuyaOpen 根目录：
+打开 Git Bash（CMD / PowerShell 也行），先进入放有 `tools` 目录的工作目录（本机是 `D:/Users/admin/Desktop/t5ai`）：
 
 ```bash
 cd D:/Users/admin/Desktop/t5ai
