@@ -50,6 +50,8 @@ tools/tyutool/cli/tyutool_cli.exe write -d t5ai -p COM4 -f \
 
 P9 心跳灯用于判断渲染主循环是否存活。当前固件 SHA256：`ae110e612cb57c93cafca766d8ee8c8b0aa8cce89825b2e09e514c66daba185e`。
 
+**不想自己编译**：可直接从 [Releases / v1.0.0](https://github.com/asasasasqwqw391/t5ai-cylinder-led/releases/tag/v1.0.0) 下载 `cylinder_led_QIO_1.0.0.bin`（全量烧录），同页另附 `..._UA_...bin`（应用升级）、`..._UG_...bin`（OTA 分区包）与 `build-manifest.json`（分区表、Flash 布局、各产物 SHA256）；Release 说明里列有校验值与烧录命令。
+
 ## 连接与配网
 
 设备有两种网络状态：`PORTAL_STATE_AP`（配网热点）与 `PORTAL_STATE_STA`（已连路由器）。
